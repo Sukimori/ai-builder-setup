@@ -1,0 +1,39 @@
+[package]
+name = "ai-builder-setup"
+version = "0.1.0"
+edition = "2021"
+authors = ["skmritest"]
+description = "Automated CLI tool to set up Local AI App Builders and Ollama across Linux distributions"
+license = "MIT"
+repository = "https://github.com/Sukimori/ai-builder-setup"
+keywords = ["cli", "ai", "ollama", "linux", "automation"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+# CLI argument and subcommand parser (e.g., --auto, --builder, --help)
+clap = { version = "4.5", features = ["derive"] }
+
+# Interactive terminal selection menus and confirmation prompts
+dialoguer = { version = "0.11", features = ["fuzzy-select"] }
+
+# Progress bars and loading spinners for downloads and setup tasks
+indicatif = "0.17"
+
+# System hardware detection (OS, CPU, and total RAM)
+sysinfo = "0.32"
+
+# Terminal text styling and color formatting
+colored = "2.1"
+
+# Clean and descriptive error handling
+anyhow = "1.0"
+
+# Check if required binaries (git, docker, ollama) exist in PATH
+which = "7.0"
+
+# Binary size and runtime performance optimizations for release builds
+[profile.release]
+opt-level = "z"     # Optimize for minimal binary size
+lto = true          # Enable Link-Time Optimization
+codegen-units = 1   # Reduce parallel code generation units for better optimization
+strip = true        # Strip debug symbols to significantly reduce binary size
